@@ -1,0 +1,1327 @@
+/**
+ * Qaiyo Motion – settings screen (Qaiyo admin design system v2).
+ */
+
+body.toplevel_page_qaiyo-motion #wpcontent,
+body.toplevel_page_qaiyo-motion #wpbody-content {
+	background: #f8f6ff;
+}
+
+.qaimo-wrap {
+	--qaimo-a-accent: #6c5ce7;
+	--qaimo-a-accent-hover: #5a4bd1;
+	--qaimo-a-accent-light: rgba(108, 92, 231, 0.08);
+	--qaimo-a-bg: #f8f6ff;
+	--qaimo-a-card-bg: #fff;
+	--qaimo-a-border: #e2e8f0;
+	--qaimo-a-border-soft: #f1f5f9;
+	--qaimo-a-text: #0f172a;
+	--qaimo-a-text-muted: #64748b;
+	--qaimo-a-input-bg: #f8fafc;
+	--qaimo-a-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(15, 23, 42, 0.04);
+	--qaimo-a-shadow-hover: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.06);
+
+	background: var(--qaimo-a-bg);
+	margin: 0 -20px 0 -22px;
+	padding: 32px 28px;
+	min-height: calc(100vh - 32px);
+	box-sizing: border-box;
+	color: var(--qaimo-a-text);
+}
+
+/* Greeting ---------------------------------------------------------------- */
+
+.qaimo-greeting {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0 0 2px;
+	font-size: 18px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.qaimo-greeting .qaimo-wave {
+	display: inline-block;
+	font-size: 24px;
+	line-height: 1;
+	transform-origin: 70% 70%;
+	animation: qaimo-wave 2.2s ease-in-out 0.4s 3;
+}
+
+@keyframes qaimo-wave {
+	0%, 55%, 100% { transform: rotate(0); }
+	60% { transform: rotate(14deg); }
+	68% { transform: rotate(-8deg); }
+	76% { transform: rotate(14deg); }
+	84% { transform: rotate(-4deg); }
+	92% { transform: rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qaimo-greeting .qaimo-wave {
+		animation: none;
+	}
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.qaimo-wrap h1 {
+	font-size: 28px;
+	font-weight: 700;
+	color: var(--qaimo-a-text);
+	letter-spacing: -0.02em;
+	margin: 0 0 6px;
+	line-height: 1.2;
+	padding: 0;
+}
+
+.qaimo-wrap h1 .qaimo-brand {
+	color: var(--qaimo-a-accent);
+	font-weight: 800;
+	margin-right: 2px;
+}
+
+.qaimo-wrap .qaimo-version {
+	font-size: 13px;
+	font-weight: 400;
+	color: var(--qaimo-a-text-muted);
+	vertical-align: middle;
+	margin-left: 6px;
+}
+
+.qaimo-description {
+	max-width: 760px;
+	margin: 0 0 24px;
+	font-size: 14px;
+	color: var(--qaimo-a-text-muted);
+}
+
+/* Layout ------------------------------------------------------------------ */
+
+.qaimo-layout {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) 340px;
+	gap: 24px;
+	align-items: start;
+	max-width: 1180px;
+}
+
+@media (max-width: 1100px) {
+	.qaimo-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+/* Cards ------------------------------------------------------------------- */
+
+.qaimo-card {
+	background: var(--qaimo-a-card-bg);
+	border: 1px solid transparent;
+	border-radius: 16px;
+	padding: 26px 28px;
+	margin: 0 0 20px;
+	box-shadow: var(--qaimo-a-shadow);
+	transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease;
+}
+
+.qaimo-card:hover {
+	box-shadow: var(--qaimo-a-shadow-hover);
+	border-color: var(--qaimo-a-accent);
+}
+
+.qaimo-card h2 {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0 0 8px;
+	font-size: 16px;
+	font-weight: 700;
+	color: var(--qaimo-a-text);
+}
+
+.qaimo-panel-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 10px;
+	background: var(--qaimo-a-accent-light);
+	color: var(--qaimo-a-accent);
+}
+
+.qaimo-card .description {
+	color: var(--qaimo-a-text-muted);
+}
+
+/* Fields ------------------------------------------------------------------ */
+
+.qaimo-number {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.qaimo-number input[type="number"] {
+	width: 96px;
+	background: var(--qaimo-a-input-bg);
+	border-color: var(--qaimo-a-border);
+	border-radius: 8px;
+}
+
+.qaimo-wrap select {
+	background-color: var(--qaimo-a-input-bg);
+	border-color: var(--qaimo-a-border);
+	border-radius: 8px;
+}
+
+.qaimo-wrap input:focus,
+.qaimo-wrap select:focus {
+	border-color: var(--qaimo-a-accent);
+	box-shadow: 0 0 0 1px var(--qaimo-a-accent);
+	outline: 2px solid transparent;
+}
+
+.qaimo-unit {
+	color: var(--qaimo-a-text-muted);
+}
+
+.qaimo-wrap .button-primary {
+	background: var(--qaimo-a-accent);
+	border-color: var(--qaimo-a-accent);
+}
+
+.qaimo-wrap .button-primary:hover,
+.qaimo-wrap .button-primary:focus {
+	background: var(--qaimo-a-accent-hover);
+	border-color: var(--qaimo-a-accent-hover);
+}
+
+/* Preview ----------------------------------------------------------------- */
+
+.qaimo-preview {
+	position: sticky;
+	top: 52px;
+}
+
+.qaimo-stage {
+	display: grid;
+	gap: 18px;
+	margin: 16px 0;
+	padding: 22px;
+	border-radius: 12px;
+	background: var(--qaimo-a-bg);
+	overflow: hidden;
+}
+
+.qaimo-sample-box {
+	padding: 22px;
+	border-radius: 12px;
+	background: var(--qaimo-a-accent);
+	color: #fff;
+	font-size: 16px;
+	font-weight: 700;
+	text-align: center;
+}
+
+.qaimo-sample-clip {
+	display: grid;
+	place-items: center;
+	height: 96px;
+	border-radius: 12px;
+	background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 55%, #fdcb6e 100%);
+	color: #fff;
+	font-weight: 700;
+}
+
+.qaimo-sample-stagger {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 8px;
+}
+
+.qaimo-sample-stagger span {
+	display: block;
+	height: 34px;
+	border-radius: 8px;
+	background: var(--qaimo-a-accent-light);
+	border: 1px solid var(--qaimo-a-accent);
+}
+
+.qaimo-sample-text {
+	margin: 0;
+	font-size: 17px;
+	line-height: 1.5;
+	font-weight: 600;
+	color: var(--qaimo-a-text);
+}
+
+.qaimo-preview-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+}
+
+@media (max-width: 782px) {
+	.qaimo-wrap {
+		margin: 0 -10px;
+		padding: 20px 16px;
+	}
+
+	.qaimo-card {
+		padding: 20px 18px;
+	}
+
+	
+
+	.qaimo-preview {
+		position: static;
+	}
+}
+
+/* Badges -------------------------------------------------------------------- */
+
+.qaimo-pro-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 2px 8px;
+	border-radius: 10px;
+	background: var(--qaimo-a-accent);
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.6px;
+	line-height: 1.4;
+	vertical-align: middle;
+}
+
+.qaimo-tier {
+	display: inline-block;
+	padding: 2px 7px;
+	border-radius: 999px;
+	background: #edfaef;
+	color: #007a1f;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.5px;
+	line-height: 1.4;
+	text-transform: uppercase;
+	vertical-align: middle;
+}
+
+.qaimo-tier-pro {
+	background: var(--qaimo-a-accent);
+	color: #fff;
+}
+
+/* Head: title and the numbers at a glance ----------------------------------- */
+
+.qaimo-head {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+	align-items: flex-end;
+	justify-content: space-between;
+	margin-bottom: 4px;
+}
+
+.qaimo-head .qaimo-description {
+	max-width: 640px;
+}
+
+.qaimo-stats {
+	display: flex;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.qaimo-stats li {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 104px;
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: var(--qaimo-a-card-bg);
+	box-shadow: var(--qaimo-a-shadow);
+	color: var(--qaimo-a-text-muted);
+	font-size: 12px;
+}
+
+.qaimo-stats strong {
+	color: var(--qaimo-a-text);
+	font-size: 17px;
+	font-weight: 700;
+}
+
+/* Tabs (pill style) --------------------------------------------------------- */
+
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	gap: 2px !important;
+	margin: 20px 0 24px !important;
+	padding: 4px !important;
+	border: 0 !important;
+	border-radius: 10px !important;
+	background: #ebe8f8 !important;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+	line-height: 1 !important;
+}
+
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper[hidden] {
+	display: none !important;
+}
+
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 6px;
+	height: auto !important;
+	margin: 0 !important;
+	padding: 8px 14px !important;
+	border: 0 !important;
+	border-radius: 7px !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	color: #50575e !important;
+	font-size: 13px !important;
+	font-weight: 500 !important;
+	line-height: 1.4 !important;
+	text-decoration: none !important;
+	transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+}
+
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab .dashicons {
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+}
+
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab:hover,
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab:focus {
+	background: var(--qaimo-a-accent-light) !important;
+	box-shadow: none !important;
+	color: var(--qaimo-a-accent) !important;
+	outline: none !important;
+}
+
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab:focus-visible {
+	box-shadow: 0 0 0 2px var(--qaimo-a-accent) !important;
+}
+
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab-active,
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab-active:hover,
+.qaimo-wrap .qaimo-tabs.nav-tab-wrapper .nav-tab-active:focus {
+	background: #fff !important;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(108, 92, 231, 0.08) !important;
+	color: var(--qaimo-a-accent) !important;
+	font-weight: 600 !important;
+}
+
+.qaimo-tab-count {
+	padding: 1px 7px;
+	border-radius: 999px;
+	background: var(--qaimo-a-accent-light);
+	color: var(--qaimo-a-accent);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.qaimo-panel[hidden] {
+	display: none;
+}
+
+.qaimo-panel + .qaimo-panel,
+.qaimo-panel + .qaimo-form {
+	margin-top: 28px;
+}
+
+.qaimo-js-tabs .qaimo-panel + .qaimo-panel,
+.qaimo-js-tabs .qaimo-panel + .qaimo-form {
+	margin-top: 0;
+}
+
+.qaimo-panel-intro {
+	max-width: 720px;
+	margin: 0 0 18px;
+	color: var(--qaimo-a-text-muted);
+	font-size: 14px;
+}
+
+/* Pro call to action ---------------------------------------------------------- */
+
+/* Filter chips -------------------------------------------------------------- */
+
+.qaimo-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 18px;
+}
+
+.qaimo-filter[hidden] {
+	display: none;
+}
+
+.qaimo-chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 32px;
+	padding: 5px 13px;
+	border: 1px solid var(--qaimo-a-border);
+	border-radius: 999px;
+	background: #fff;
+	color: var(--qaimo-a-text);
+	font-size: 13px;
+	font-weight: 500;
+	cursor: pointer;
+	transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.qaimo-chip span {
+	color: var(--qaimo-a-text-muted);
+	font-size: 11px;
+	font-weight: 600;
+}
+
+.qaimo-chip:hover {
+	border-color: var(--qaimo-a-accent);
+	color: var(--qaimo-a-accent);
+}
+
+.qaimo-chip:focus-visible {
+	outline: 2px solid var(--qaimo-a-accent);
+	outline-offset: 2px;
+}
+
+.qaimo-chip[aria-pressed="true"] {
+	border-color: var(--qaimo-a-accent);
+	background: var(--qaimo-a-accent);
+	color: #fff;
+}
+
+.qaimo-chip[aria-pressed="true"] span {
+	color: rgba(255, 255, 255, 0.8);
+}
+
+/* Effect catalogue -------------------------------------------------------------- */
+
+.qaimo-fx-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+	gap: 18px;
+}
+
+.qaimo-fx {
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid transparent;
+	border-radius: 16px;
+	background: var(--qaimo-a-card-bg);
+	box-shadow: var(--qaimo-a-shadow);
+	transition: box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qaimo-fx:hover {
+	border-color: var(--qaimo-a-accent);
+	box-shadow: var(--qaimo-a-shadow-hover);
+}
+
+.qaimo-fx[hidden] {
+	display: none;
+}
+
+.qaimo-fx-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 6px;
+	padding: 14px 18px 16px;
+}
+
+.qaimo-fx h3 {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	align-items: center;
+	margin: 0;
+	color: var(--qaimo-a-text);
+	font-size: 15px;
+	font-weight: 650;
+}
+
+.qaimo-fx p {
+	margin: 0;
+	color: var(--qaimo-a-text-muted);
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.qaimo-fx .qaimo-fx-where {
+	display: flex;
+	gap: 4px;
+	align-items: flex-start;
+	margin-top: auto;
+	padding-top: 6px;
+	color: #475569;
+	font-size: 12px;
+}
+
+.qaimo-fx .qaimo-fx-browsers,
+.qaimo-browsers-box {
+	display: flex;
+	gap: 6px;
+	align-items: flex-start;
+	margin: 4px 0 0;
+	padding: 7px 10px;
+	border-radius: 8px;
+	background: #fef3e6;
+	color: #7a4500;
+	font-size: 12px;
+	line-height: 1.45;
+}
+
+.qaimo-browsers-box {
+	margin: 12px 0 4px;
+	font-size: 13px;
+}
+
+.qaimo-fx-browsers .dashicons,
+.qaimo-browsers-box .dashicons {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	font-size: 16px;
+	color: #c66e00;
+}
+
+.qaimo-fx-where .dashicons {
+	flex: none;
+	width: 15px;
+	height: 15px;
+	color: var(--qaimo-a-accent);
+	font-size: 15px;
+}
+
+.qaimo-fx {
+	position: relative;
+}
+
+.qaimo-wrap > .notice,
+.qaimo-wrap > .error,
+.qaimo-wrap > .updated,
+.qaimo-wrap > div[class*="notice"] {
+	max-width: 100%;
+	margin-right: 0;
+	margin-left: 0;
+	box-sizing: border-box;
+}
+
+/* Animated samples --------------------------------------------------------- *
+ * Every card shows its effect on abstract shapes: d1–d4 are the parts, the
+ * stage is the frame. They loop slowly; with reduced motion they rest. */
+
+.qaimo-fx-demo {
+	--qaimo-d-pic: radial-gradient(circle at 74% 30%, #ffe28a 0 9%, transparent 10%), linear-gradient(170deg, transparent 54%, #3f9b6b 55% 70%, #2f7a54 71%), linear-gradient(185deg, #8fb8ff 0%, #c7b7ff 55%, #ffd0e1 100%);
+	position: relative;
+	height: 132px;
+	overflow: hidden;
+	background: linear-gradient(135deg, #f5f3ff 0%, #eef2ff 100%);
+	border-bottom: 1px solid var(--qaimo-a-border-soft);
+}
+
+.qaimo-fx-demo > span {
+	position: absolute;
+	display: block;
+	box-sizing: border-box;
+}
+
+.qaimo-fx-demo .d1,
+.qaimo-fx-demo .d2,
+.qaimo-fx-demo .d3,
+.qaimo-fx-demo .d4 {
+	animation-duration: 3.6s;
+	animation-iteration-count: infinite;
+	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+	animation-fill-mode: both;
+}
+
+/* Bars: a heading and lines of text. */
+.qaimo-demo-lines .d1,
+.qaimo-demo-lines .d2,
+.qaimo-demo-lines .d3,
+.qaimo-demo-lit .d1,
+.qaimo-demo-lit .d2,
+.qaimo-demo-lit .d3 {
+	left: 32px;
+	height: 12px;
+	border-radius: 6px;
+	background: #4c3fd1;
+}
+
+.qaimo-demo-lines .d1,
+.qaimo-demo-lit .d1 { top: 36px; width: 62%; }
+.qaimo-demo-lines .d2,
+.qaimo-demo-lit .d2 { top: 58px; width: 74%; }
+.qaimo-demo-lines .d3,
+.qaimo-demo-lit .d3 { top: 80px; width: 48%; }
+
+/* Reveal: a card rises into place. */
+.qaimo-demo-reveal .d1 {
+	left: 50%;
+	top: 30px;
+	width: 120px;
+	height: 72px;
+	margin-left: -60px;
+	border-radius: 12px;
+	background: #fff;
+	box-shadow: 0 8px 24px rgba(76, 63, 209, 0.18);
+	animation-name: qaimo-d-rise;
+}
+
+.qaimo-demo-reveal .d2 {
+	left: 50%;
+	top: 46px;
+	width: 70px;
+	height: 10px;
+	margin-left: -46px;
+	border-radius: 5px;
+	background: #6c5ce7;
+	animation-name: qaimo-d-rise;
+}
+
+.qaimo-demo-reveal .d3 {
+	left: 50%;
+	top: 64px;
+	width: 92px;
+	height: 8px;
+	margin-left: -46px;
+	border-radius: 4px;
+	background: #d9d4fb;
+	animation-name: qaimo-d-rise;
+}
+
+@keyframes qaimo-d-rise {
+	0%, 8% { opacity: 0; transform: translateY(26px); }
+	40%, 85% { opacity: 1; transform: none; }
+	100% { opacity: 0; transform: none; }
+}
+
+/* Text lines: each line rises from behind its mask, one after the other. */
+.qaimo-demo-lines .d1 { animation-name: qaimo-d-line; }
+.qaimo-demo-lines .d2 { animation-name: qaimo-d-line; animation-delay: 0.15s; }
+.qaimo-demo-lines .d3 { animation-name: qaimo-d-line; animation-delay: 0.3s; }
+
+@keyframes qaimo-d-line {
+	0%, 8% { clip-path: inset(0 0 100% 0); transform: translateY(12px); }
+	36%, 85% { clip-path: inset(0); transform: none; }
+	100% { clip-path: inset(0); opacity: 0; }
+}
+
+/* Stagger: four tiles one after the other. */
+.qaimo-demo-stagger .d1,
+.qaimo-demo-stagger .d2,
+.qaimo-demo-stagger .d3,
+.qaimo-demo-stagger .d4 {
+	top: 40px;
+	width: 46px;
+	height: 52px;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 6px 18px rgba(76, 63, 209, 0.16);
+	animation-name: qaimo-d-rise;
+}
+
+.qaimo-demo-stagger .d1 { left: calc(50% - 106px); }
+.qaimo-demo-stagger .d2 { left: calc(50% - 52px); animation-delay: 0.12s; }
+.qaimo-demo-stagger .d3 { left: calc(50% + 2px); animation-delay: 0.24s; }
+.qaimo-demo-stagger .d4 { left: calc(50% + 56px); animation-delay: 0.36s; }
+
+/* Sequence: chosen order, not position (3, 1, 4, 2). */
+
+/* Expand: a rounded card opens to the full width. */
+.qaimo-demo-expand .d1 {
+	inset: 0;
+	background: #4c3fd1;
+	animation-name: qaimo-d-expand;
+}
+
+@keyframes qaimo-d-expand {
+	0%, 10% { clip-path: inset(26px 46px round 18px); }
+	45%, 80% { clip-path: inset(0 round 0); }
+	100% { clip-path: inset(26px 46px round 18px); }
+}
+
+.qaimo-demo-expand .d2 {
+	left: 50%;
+	top: 56px;
+	width: 90px;
+	height: 12px;
+	margin-left: -45px;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.9);
+}
+
+/* A picture frame shared by the picture samples. */
+.qaimo-demo-pointer .d1,
+.qaimo-demo-frost .d1 {
+	inset: -12px;
+	background: var(--qaimo-d-pic);
+}
+
+/* Follows the pointer: the picture moves in its frame, a dot is the mouse. */
+.qaimo-demo-pointer .d1 {
+	animation-name: qaimo-d-orbit;
+	animation-duration: 4.8s;
+	animation-timing-function: ease-in-out;
+}
+
+@keyframes qaimo-d-orbit {
+	0%, 100% { transform: translate(8px, 4px) scale(1.04); }
+	25% { transform: translate(-8px, 6px) scale(1.04); }
+	50% { transform: translate(-6px, -6px) scale(1.04); }
+	75% { transform: translate(8px, -4px) scale(1.04); }
+}
+
+.qaimo-demo-pointer .d2 {
+	left: 50%;
+	top: 50%;
+	width: 14px;
+	height: 14px;
+	margin: -7px 0 0 -7px;
+	border: 2px solid #fff;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+	animation-name: qaimo-d-mouse;
+	animation-duration: 4.8s;
+	animation-timing-function: ease-in-out;
+}
+
+@keyframes qaimo-d-mouse {
+	0%, 100% { transform: translate(-40px, -14px); }
+	25% { transform: translate(40px, -18px); }
+	50% { transform: translate(34px, 22px); }
+	75% { transform: translate(-40px, 16px); }
+}
+
+/* Pointer depth: the content floats in front, moving the other way. */
+
+/* Glass background: glass comes over the picture, the text reads well. */
+.qaimo-demo-frost .d2 {
+	inset: 0;
+	background: rgba(15, 23, 42, 0.5);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+	animation-name: qaimo-d-fade;
+}
+
+.qaimo-demo-frost .d3 {
+	left: 30px;
+	top: 52px;
+	width: 112px;
+	height: 12px;
+	border-radius: 6px;
+	background: #fff;
+}
+
+.qaimo-demo-frost .d4 {
+	left: 30px;
+	top: 72px;
+	width: 80px;
+	height: 8px;
+	border-radius: 4px;
+	background: rgba(255, 255, 255, 0.8);
+}
+
+@keyframes qaimo-d-fade {
+	0%, 12% { opacity: 0; }
+	45%, 82% { opacity: 1; }
+	100% { opacity: 0; }
+}
+
+/* Text lights up: dim lines brighten one after the other. */
+.qaimo-demo-lit .d1 { animation-name: qaimo-d-lit; }
+.qaimo-demo-lit .d2 { animation-name: qaimo-d-lit; animation-delay: 0.5s; }
+.qaimo-demo-lit .d3 { animation-name: qaimo-d-lit; animation-delay: 1s; }
+
+@keyframes qaimo-d-lit {
+	0%, 10% { opacity: 0.25; }
+	30%, 80% { opacity: 1; }
+	100% { opacity: 0.25; }
+}
+
+/* Words and letters: the lines arrive in small pieces. */
+
+/* Clip reveal: the picture's frame opens. */
+
+/* Parallax in frame: the picture drifts inside a fixed frame. */
+
+/* Image or video window: a small window opens onto the whole picture. */
+
+/* Glass: a frosted card over colours that drift behind it. */
+.qaimo-demo-glass {
+	background: #eef0ff;
+}
+
+.qaimo-demo-glass .d1 {
+	left: 22%;
+	top: 10px;
+	width: 90px;
+	height: 90px;
+	border-radius: 50%;
+	background: #ff8fc2;
+	animation: qaimo-d-blob 6s ease-in-out infinite alternate;
+}
+
+.qaimo-demo-glass .d2 {
+	right: 18%;
+	bottom: 4px;
+	width: 80px;
+	height: 80px;
+	border-radius: 50%;
+	background: #6c9bff;
+	animation: qaimo-d-blob 6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes qaimo-d-blob {
+	from { transform: translate(-14px, 4px); }
+	to { transform: translate(16px, -6px); }
+}
+
+.qaimo-demo-glass .d3 {
+	left: 50%;
+	top: 32px;
+	width: 150px;
+	height: 68px;
+	margin-left: -75px;
+	border: 1px solid rgba(255, 255, 255, 0.6);
+	border-radius: 16px;
+	background: rgba(255, 255, 255, 0.35);
+	box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 24px rgba(20, 20, 43, 0.16);
+	-webkit-backdrop-filter: blur(14px) saturate(170%);
+	backdrop-filter: blur(14px) saturate(170%);
+}
+
+.qaimo-demo-glass .d3 {
+	animation: qaimo-d-condense 3.6s ease infinite;
+}
+
+@keyframes qaimo-d-condense {
+	0%, 10% { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; border-color: transparent; box-shadow: none; }
+	45%, 85% { background: rgba(255, 255, 255, 0.35); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%); }
+}
+
+/* Liquid glass: a light glints across the surface. */
+
+/* Living backdrop: the colours keep moving behind the glass. */
+
+/* Colour on scroll: the whole frame changes colour, section by section. */
+.qaimo-demo-shift .d1 {
+	inset: 0;
+	animation: qaimo-d-shift 6s ease infinite;
+}
+
+@keyframes qaimo-d-shift {
+	0%, 25% { background: #f8f6ff; }
+	33%, 58% { background: #14142b; }
+	66%, 92% { background: #2f80ed; }
+	100% { background: #f8f6ff; }
+}
+
+.qaimo-demo-shift .d2 {
+	left: 32px;
+	top: 48px;
+	width: 120px;
+	height: 12px;
+	border-radius: 6px;
+	background: currentColor;
+	color: #6c5ce7;
+	mix-blend-mode: difference;
+}
+
+.qaimo-demo-shift .d3 {
+	left: 32px;
+	top: 70px;
+	width: 160px;
+	height: 8px;
+	border-radius: 4px;
+	background: #94a3b8;
+}
+
+/* Page transitions: one page slides away, the next comes in. */
+.qaimo-demo-transitions .d1,
+.qaimo-demo-transitions .d2 {
+	inset: 16px 34px;
+	border-radius: 10px;
+	background: #fff linear-gradient(#6c5ce7, #6c5ce7) 14px 14px / 40% 10px no-repeat;
+	box-shadow: 0 6px 18px rgba(76, 63, 209, 0.16);
+	animation-duration: 4s;
+	animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.qaimo-demo-transitions .d2 {
+	background: #14142b linear-gradient(#ffd166, #ffd166) 14px 14px / 52% 10px no-repeat;
+}
+
+.qaimo-demo-transitions .d1 { animation-name: qaimo-d-page-out; }
+.qaimo-demo-transitions .d2 { animation-name: qaimo-d-page-in; }
+
+@keyframes qaimo-d-page-out {
+	0%, 30% { transform: none; }
+	55%, 100% { transform: translateX(-130%); }
+}
+
+@keyframes qaimo-d-page-in {
+	0%, 30% { transform: translateX(130%); }
+	55%, 90% { transform: none; }
+	100% { transform: translateX(-130%); }
+}
+
+/* Settings rows ------------------------------------------------------------- */
+
+.qaimo-row {
+	display: grid;
+	grid-template-columns: minmax(160px, 220px) 1fr;
+	gap: 8px 20px;
+	align-items: start;
+	padding: 14px 0;
+	border-top: 1px solid var(--qaimo-a-border-soft);
+}
+
+.qaimo-card h2 + .qaimo-row,
+.qaimo-card .description + .qaimo-row {
+	border-top: 0;
+}
+
+.qaimo-row-label {
+	padding-top: 7px;
+	color: var(--qaimo-a-text);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.qaimo-row-control .description {
+	margin: 6px 0 0;
+}
+
+.qaimo-toggle {
+	display: inline-flex;
+	gap: 8px;
+	align-items: flex-start;
+	padding-top: 6px;
+	font-size: 13px;
+}
+
+.qaimo-toggle input {
+	margin-top: 1px;
+}
+
+/* Page transition styles: a tile with a looping sample for each. */
+.qaimo-styles {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+	gap: 12px;
+	margin: 18px 0 8px;
+	padding: 0;
+	border: 0;
+}
+
+.qaimo-styles legend {
+	margin-bottom: 10px;
+	padding: 0;
+}
+
+.qaimo-style {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 10px;
+	border: 1px solid var(--qaimo-a-border);
+	border-radius: 12px;
+	background: #fff;
+	color: var(--qaimo-a-text);
+	text-decoration: none;
+	cursor: pointer;
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.qaimo-style:hover {
+	border-color: var(--qaimo-a-accent);
+	color: var(--qaimo-a-text);
+}
+
+.qaimo-style input {
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+}
+
+.qaimo-style:has(input:checked) {
+	border-color: var(--qaimo-a-accent);
+	box-shadow: 0 0 0 2px var(--qaimo-a-accent);
+}
+
+.qaimo-style:has(input:focus-visible) {
+	outline: 2px solid var(--qaimo-a-accent);
+	outline-offset: 3px;
+}
+
+.qaimo-style-name {
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.qaimo-style-demo {
+	position: relative;
+	display: block;
+	height: 60px;
+	overflow: hidden;
+	border-radius: 8px;
+	background: #eef0ff;
+}
+
+.qaimo-style-demo i,
+.qaimo-style-demo b {
+	position: absolute;
+	inset: 8px;
+	border-radius: 6px;
+	background: #fff linear-gradient(#6c5ce7, #6c5ce7) 8px 8px / 44% 6px no-repeat;
+	animation: 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite both;
+}
+
+.qaimo-style-demo b {
+	background: #14142b linear-gradient(#ffd166, #ffd166) 8px 8px / 56% 6px no-repeat;
+}
+
+.qaimo-pt-none b { display: none; }
+
+.qaimo-pt-fade b { animation-name: qaimo-t-fade-in; }
+.qaimo-pt-slide i { animation-name: qaimo-t-slide-out; }
+.qaimo-pt-slide b { animation-name: qaimo-t-slide-in; }
+
+@keyframes qaimo-t-fade-in { 0%, 35% { opacity: 0; } 60%, 90% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes qaimo-t-slide-out { 0%, 35% { transform: none; } 60%, 100% { transform: translateX(-120%); } }
+@keyframes qaimo-t-slide-in { 0%, 35% { transform: translateX(120%); } 60%, 90% { transform: none; } 100% { transform: translateX(120%); } }
+
+/* Page transition preview: the same moves, once, at the chosen duration. */
+.qaimo-pt-stage {
+	position: relative;
+	height: 170px;
+	overflow: hidden;
+	border-radius: 12px;
+	background: #eef0ff;
+}
+
+.qaimo-pt-page {
+	position: absolute;
+	inset: 12px;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 16px;
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: 0 6px 18px rgba(76, 63, 209, 0.12);
+}
+
+.qaimo-pt-page span {
+	width: 50%;
+	height: 12px;
+	border-radius: 6px;
+	background: #6c5ce7;
+}
+
+.qaimo-pt-page i {
+	height: 8px;
+	border-radius: 4px;
+	background: #e2e8f0;
+}
+
+.qaimo-pt-b {
+	background: #14142b;
+	opacity: 0;
+}
+
+.qaimo-pt-b span {
+	background: #ffd166;
+}
+
+.qaimo-pt-b i {
+	background: #334155;
+}
+
+.qaimo-pt-stage.is-playing .qaimo-pt-a,
+.qaimo-pt-stage.is-playing .qaimo-pt-b {
+	animation-duration: var(--qaimo-pt-play, 0.5s);
+	animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+	animation-fill-mode: both;
+}
+
+.qaimo-pt-stage.is-playing .qaimo-pt-b { opacity: 1; }
+.qaimo-pt-stage.is-playing.pt-fade .qaimo-pt-a { animation-name: qaimo-p-fade-out; }
+.qaimo-pt-stage.is-playing.pt-fade .qaimo-pt-b { animation-name: qaimo-p-fade-in; }
+.qaimo-pt-stage.is-playing.pt-slide .qaimo-pt-a { animation-name: qaimo-p-slide-out; }
+.qaimo-pt-stage.is-playing.pt-slide .qaimo-pt-b { animation-name: qaimo-p-slide-in; }
+
+.qaimo-pt-stage.is-playing.pt-none .qaimo-pt-a { opacity: 0; }
+
+@keyframes qaimo-p-fade-out { to { opacity: 0; } }
+@keyframes qaimo-p-fade-in { from { opacity: 0; } }
+@keyframes qaimo-p-slide-out { to { transform: translateX(-120%); } }
+@keyframes qaimo-p-slide-in { from { transform: translateX(120%); } }
+
+/* Save bar and footer ------------------------------------------------------- */
+
+.qaimo-savebar {
+	position: sticky;
+	bottom: 0;
+	z-index: 10;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	margin: 8px -28px 0;
+	padding: 14px 28px;
+	border-top: 1px solid var(--qaimo-a-border);
+	background: rgba(248, 246, 255, 0.92);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+}
+
+.qaimo-savebar[hidden] {
+	display: none;
+}
+
+.qaimo-footer {
+	margin: 28px 0 0;
+	padding-top: 14px;
+	border-top: 1px solid var(--qaimo-a-border);
+	color: var(--qaimo-a-text-muted);
+	font-size: 12px;
+	text-align: center;
+}
+
+.qaimo-footer a {
+	color: var(--qaimo-a-accent);
+}
+
+@media (max-width: 782px) {
+	.qaimo-row {
+		grid-template-columns: 1fr;
+	}
+
+	.qaimo-row-label {
+		padding-top: 0;
+	}
+
+	.qaimo-savebar {
+		position: static;
+		margin: 8px 0 0;
+		padding: 14px 0 0;
+		background: none;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+	}
+
+	.qaimo-stats {
+		width: 100%;
+	}
+
+	.qaimo-stats li {
+		flex: 1;
+		min-width: 0;
+		padding: 8px 10px;
+	}
+
+	.qaimo-stats strong {
+		font-size: 15px;
+	}
+}
+
+/* Edge fog (Pro): lines scroll up out of a blurred, fading bottom edge. */
+
+@media (prefers-reduced-motion: reduce) {
+	.qaimo-fx-demo *,
+	.qaimo-style-demo * {
+		animation: none !important;
+	}
+
+	.qaimo-pt-stage.is-playing .qaimo-pt-a,
+	.qaimo-pt-stage.is-playing .qaimo-pt-b {
+		animation-duration: 1ms !important;
+	}
+}
+
+/* Glass sample: the same surface Bricks writes for "Light glass". */
+.qaimo-glass-scene {
+	position: relative;
+	overflow: hidden;
+	margin-top: 16px;
+	padding: 28px;
+	border-radius: 14px;
+	background:
+		radial-gradient(circle at 18% 30%, #ff7eb3 0, transparent 40%),
+		radial-gradient(circle at 82% 22%, #7afcff 0, transparent 36%),
+		radial-gradient(circle at 60% 88%, #ffe66d 0, transparent 42%),
+		linear-gradient(135deg, #6c5ce7, #00b894);
+}
+
+.qaimo-glass-scene::before {
+	content: "Q";
+	position: absolute;
+	top: -18px;
+	left: 42%;
+	font-size: 140px;
+	font-weight: 900;
+	line-height: 1;
+	color: rgba(255, 255, 255, 0.6);
+}
+
+.qaimo-glass-sample {
+	position: relative;
+	padding: 24px;
+	border-radius: 14px;
+	color: #14142b;
+	font-size: 16px;
+	font-weight: 700;
+	background-color: var(--qaimo-glass-light);
+	-webkit-backdrop-filter: blur(calc(var(--qaimo-glass-blur, 18px) * var(--qaimo-glass-on, 1))) saturate(var(--qaimo-glass-saturate, 170%));
+	backdrop-filter: blur(calc(var(--qaimo-glass-blur, 18px) * var(--qaimo-glass-on, 1))) saturate(var(--qaimo-glass-saturate, 170%));
+	box-shadow: var(--qaimo-glass-shadow);
+}
+
+/* The Pro add-on, described once ------------------------------------------- */
+
+.qaimo-pro-card {
+	margin-top: 24px;
+}
+
+.qaimo-pro-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 10px 24px;
+	margin: 16px 0;
+	padding: 0;
+	list-style: none;
+}
+
+.qaimo-pro-list li {
+	margin: 0;
+	color: var(--qaimo-a-text-muted);
+	line-height: 1.5;
+}
+
+.qaimo-pro-list strong {
+	display: block;
+	color: var(--qaimo-a-text);
+}

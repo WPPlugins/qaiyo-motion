@@ -1,0 +1,434 @@
+/**
+ * Qaiyo Motion – shared tokens and start states.
+ *
+ * Every hidden start state lives behind html.qaimo-js, which only the inline
+ * head marker sets, and only when the visitor has not asked for reduced
+ * motion. Without JavaScript (or if motion.js never reports in) nothing here
+ * hides content.
+ *
+ * The transition is only present while an element animates
+ * (.qaimo-animating), so an element's own Bricks transitions (hover etc.)
+ * are untouched the rest of the time.
+ */
+
+/*
+ * Tokens. The site defaults (Qaiyo Motion settings page) override these with
+ * a :root rule printed after this file; element settings override both.
+ */
+:where(:root) {
+	--qaimo-ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+	--qaimo-ease-smooth: cubic-bezier(0.76, 0, 0.24, 1);
+	--qaimo-ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+	--qaimo-ease: var(--qaimo-ease-soft);
+	--qaimo-duration: 1.2s;
+	--qaimo-duration-lines: 1.3s;
+	--qaimo-distance: 28px;
+	--qaimo-stagger: 80ms;
+	--qaimo-offset: 12;
+	--qaimo-load-opacity: 30;
+
+	/* Glass: the surface colours and shadows of the two presets. */
+	--qaimo-glass-blur: 18px;
+	--qaimo-glass-at: 80;
+	--qaimo-glass-light: rgba(255, 255, 255, 0.32);
+	--qaimo-glass-dark: rgba(20, 20, 43, 0.42);
+	--qaimo-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 12px 32px rgba(20, 20, 43, 0.2);
+	--qaimo-glass-shadow-lift: inset 0 1px 0 rgba(255, 255, 255, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 24px 48px rgba(20, 20, 43, 0.26);
+}
+
+/*
+ * Glass safety nets, as tokens so they also reach the builder canvas: without
+ * backdrop-filter, or when the visitor asks for less transparency, the
+ * surface turns (almost) solid and the blur switches off.
+ */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	:where(:root) {
+		--qaimo-glass-light: rgba(255, 255, 255, 0.88);
+		--qaimo-glass-dark: rgba(20, 20, 43, 0.9);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:where(:root) {
+		--qaimo-glass-on: 0;
+		--qaimo-glass-saturate: 100%;
+		--qaimo-glass-light: rgba(255, 255, 255, 0.94);
+		--qaimo-glass-dark: rgba(20, 20, 43, 0.94);
+	}
+}
+
+/* Reveal ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+	html.qaimo-js [data-qaimo-effect="reveal"]:not(.qaimo-in) {
+		opacity: 0 !important;
+		transform: translate3d(var(--qaimo-x, 0px), var(--qaimo-y, var(--qaimo-distance)), 0) !important;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+	html.qaimo-js [data-qaimo-effect="reveal"]:not(.qaimo-in):not([data-qaimo-mobile="off"]) {
+		opacity: 0 !important;
+		transform: translate3d(var(--qaimo-x, 0px), var(--qaimo-y, var(--qaimo-distance)), 0) !important;
+	}
+}
+
+/*
+ * Effects that start when the page loads begin partly visible (the site
+ * setting, 30 % by default) instead of fully transparent: the browser does not
+ * count a fully transparent element as painted, so a hero that fades up from
+ * nothing would count as loaded only when its animation ends (about 1.2 s
+ * later for Largest Contentful Paint). Text lines and Clip reveal keep their
+ * own start states, which do not delay it.
+ */
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+	html.qaimo-js [data-qaimo-effect="reveal"][data-qaimo-trigger="load"]:not(.qaimo-in) {
+		opacity: calc(var(--qaimo-load-opacity) / 100) !important;
+	}
+
+	html.qaimo-js [data-qaimo-effect="stagger"][data-qaimo-trigger="load"]:not(.qaimo-in) > :not([data-qaimo-effect]) {
+		opacity: calc(var(--qaimo-load-opacity) / 100) !important;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+	html.qaimo-js [data-qaimo-effect="reveal"][data-qaimo-trigger="load"]:not(.qaimo-in):not([data-qaimo-mobile="off"]) {
+		opacity: calc(var(--qaimo-load-opacity) / 100) !important;
+	}
+
+	html.qaimo-js [data-qaimo-effect="stagger"][data-qaimo-trigger="load"]:not(.qaimo-in):not([data-qaimo-mobile="off"]) > :not([data-qaimo-effect]) {
+		opacity: calc(var(--qaimo-load-opacity) / 100) !important;
+	}
+}
+
+html.qaimo-builder [data-qaimo-effect="reveal"][data-qaimo-preview]:not(.qaimo-in) {
+	opacity: 0 !important;
+	transform: translate3d(var(--qaimo-x, 0px), var(--qaimo-y, var(--qaimo-distance)), 0) !important;
+}
+
+[data-qaimo-effect="reveal"].qaimo-animating {
+	transition:
+		opacity var(--qaimo-dur, var(--qaimo-duration)) var(--qaimo-e, var(--qaimo-ease)) var(--qaimo-delay, 0ms),
+		transform var(--qaimo-dur, var(--qaimo-duration)) var(--qaimo-e, var(--qaimo-ease)) var(--qaimo-delay, 0ms) !important;
+	will-change: opacity, transform;
+}
+
+/* Text lines -------------------------------------------------------------- *
+ * motion.js wraps each word: .qaimo-w (inline, the mask) > .qaimo-wi
+ * (inline-block, moves). An inline-block without overflow keeps the text
+ * baseline, so splitting causes no jump; the mask is a clip-path on the
+ * inline wrapper, which does not affect layout either.
+ */
+
+.qaimo-w {
+	clip-path: inset(-0.4em -0.3em 0 -0.3em);
+}
+
+.qaimo-wi {
+	display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+	/* Until the words are wrapped, the text waits invisible (no flash). */
+	html.qaimo-js [data-qaimo-effect="lines"]:not(.qaimo-split):not(.qaimo-in) {
+		opacity: 0 !important;
+	}
+
+	html.qaimo-js [data-qaimo-effect="lines"]:not(.qaimo-in) .qaimo-wi {
+		transform: translate3d(0, 115%, 0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+	html.qaimo-js [data-qaimo-effect="lines"]:not(.qaimo-split):not(.qaimo-in):not([data-qaimo-mobile="off"]) {
+		opacity: 0 !important;
+	}
+
+	html.qaimo-js [data-qaimo-effect="lines"]:not(.qaimo-in):not([data-qaimo-mobile="off"]) .qaimo-wi {
+		transform: translate3d(0, 115%, 0);
+	}
+}
+
+html.qaimo-builder [data-qaimo-effect="lines"][data-qaimo-preview]:not(.qaimo-in) .qaimo-wi {
+	transform: translate3d(0, 115%, 0);
+}
+
+[data-qaimo-effect="lines"].qaimo-animating .qaimo-wi {
+	transition: transform var(--qaimo-dur, var(--qaimo-duration-lines)) var(--qaimo-e, var(--qaimo-ease)) calc(var(--qaimo-delay, 0ms) + var(--qaimo-line-delay, 0ms)) !important;
+	will-change: transform;
+}
+
+/* Stagger ----------------------------------------------------------------- *
+ * The container stays put; its direct children (those without motion of
+ * their own) rise one after the other. --qaimo-x/-y inherit from the
+ * container, --qaimo-i is each child's delay.
+ */
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 768px) {
+	html.qaimo-js [data-qaimo-effect="stagger"]:not(.qaimo-in) > :not([data-qaimo-effect]) {
+		opacity: 0 !important;
+		transform: translate3d(var(--qaimo-x, 0px), var(--qaimo-y, var(--qaimo-distance)), 0) !important;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 767.98px) {
+	html.qaimo-js [data-qaimo-effect="stagger"]:not(.qaimo-in):not([data-qaimo-mobile="off"]) > :not([data-qaimo-effect]) {
+		opacity: 0 !important;
+		transform: translate3d(var(--qaimo-x, 0px), var(--qaimo-y, var(--qaimo-distance)), 0) !important;
+	}
+}
+
+html.qaimo-builder [data-qaimo-effect="stagger"][data-qaimo-preview]:not(.qaimo-in) > :not([data-qaimo-effect]) {
+	opacity: 0 !important;
+	transform: translate3d(var(--qaimo-x, 0px), var(--qaimo-y, var(--qaimo-distance)), 0) !important;
+}
+
+[data-qaimo-effect="stagger"].qaimo-animating > :not([data-qaimo-effect]) {
+	transition:
+		opacity var(--qaimo-dur, var(--qaimo-duration)) var(--qaimo-e, var(--qaimo-ease)) calc(var(--qaimo-delay, 0ms) + var(--qaimo-i, 0ms)),
+		transform var(--qaimo-dur, var(--qaimo-duration)) var(--qaimo-e, var(--qaimo-ease)) calc(var(--qaimo-delay, 0ms) + var(--qaimo-i, 0ms)) !important;
+	will-change: opacity, transform;
+}
+
+/* Glass -------------------------------------------------------------------- *
+ * The surface itself comes from Bricks (the Glass controls' CSS). These rules
+ * only hold the start states of "condenses" and "once the page is scrolled",
+ * and the hover lift. The start states sit behind html.qaimo-js like every
+ * other start state, so without JavaScript the glass simply shows.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+	html.qaimo-js [data-qaimo-glass-show="condense"]:not(.qaimo-glass-in) {
+		background-color: transparent !important;
+		-webkit-backdrop-filter: none !important;
+		backdrop-filter: none !important;
+		box-shadow: none !important;
+		transform: translate3d(0, 16px, 0) scale(0.98) !important;
+	}
+
+	html.qaimo-js [data-qaimo-glass-show="condense"]:not(.qaimo-glass-in) > * {
+		opacity: 0 !important;
+	}
+}
+
+[data-qaimo-glass-show="condense"].qaimo-glass-animating {
+	transition:
+		background-color 1.1s ease,
+		-webkit-backdrop-filter 1.1s ease,
+		backdrop-filter 1.1s ease,
+		box-shadow 1.1s ease,
+		transform 1.1s var(--qaimo-ease-soft) !important;
+}
+
+[data-qaimo-glass-show="condense"].qaimo-glass-animating > * {
+	transition: opacity 0.7s ease 0.35s !important;
+}
+
+html.qaimo-js [data-qaimo-glass-show="scroll"]:not(.qaimo-glass-on) {
+	background-color: transparent !important;
+	-webkit-backdrop-filter: none !important;
+	backdrop-filter: none !important;
+	box-shadow: none !important;
+}
+
+[data-qaimo-glass-show="scroll"] {
+	transition:
+		background-color 0.45s ease,
+		-webkit-backdrop-filter 0.45s ease,
+		backdrop-filter 0.45s ease,
+		box-shadow 0.45s ease;
+}
+
+[data-qaimo-glass-lift]:not(.qaimo-animating) {
+	transition:
+		transform 0.45s var(--qaimo-ease-soft),
+		box-shadow 0.45s ease;
+}
+
+[data-qaimo-glass-lift]:hover,
+[data-qaimo-glass-lift]:focus-within {
+	box-shadow: var(--qaimo-glass-shadow-lift) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	[data-qaimo-glass-lift]:hover,
+	[data-qaimo-glass-lift]:focus-within {
+		transform: translate3d(0, -6px, 0) scale(1.02);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	[data-qaimo-glass-show] {
+		transition: none !important;
+	}
+}
+
+/* Text lights up ------------------------------------------------------------- *
+ * motion.js wraps the words (as for Text lines) and numbers them
+ * (--qaimo-lit-i); on scroll it only moves --qaimo-lit-p along the text. A
+ * unit is dim (--qaimo-lit-dim, kept above the WCAG AA contrast by the
+ * script) until p reaches it, and fully lit --qaimo-lit-soft units later.
+ * Without the script nothing is wrapped: the text is simply there.
+ */
+
+[data-qaimo-effect="lit"].qaimo-lit-u,
+[data-qaimo-effect="lit"] .qaimo-lit-u {
+	opacity: clamp(var(--qaimo-lit-dim, 0.6), calc(var(--qaimo-lit-dim, 0.6) + (1 - var(--qaimo-lit-dim, 0.6)) * (var(--qaimo-lit-p, 99999) - var(--qaimo-lit-i, 0)) / var(--qaimo-lit-soft, 3)), 1);
+}
+
+/* Glass background ----------------------------------------------------------- *
+ * A sheet of glass between the element's own background (image or video) and
+ * its content: blur and tint are constant, motion.js only runs its opacity
+ * (--qaimo-frost-k, 0–1) with the scroll. Unset – without JavaScript, with
+ * reduced motion, in the builder – the glass is fully there.
+ */
+
+:where([data-qaimo-effect="frost"]) {
+	position: relative;
+}
+
+[data-qaimo-effect="frost"] {
+	isolation: isolate;
+}
+
+[data-qaimo-effect="frost"]::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	border-radius: inherit;
+	pointer-events: none;
+	background-color: color-mix(in srgb, var(--qaimo-frost-color, #000) calc(var(--qaimo-frost-strength, 55) * 1%), transparent);
+	-webkit-backdrop-filter: blur(calc(var(--qaimo-frost-blur, 18px) * var(--qaimo-glass-on, 1)));
+	backdrop-filter: blur(calc(var(--qaimo-frost-blur, 18px) * var(--qaimo-glass-on, 1)));
+	opacity: var(--qaimo-frost-k, 1);
+}
+
+/* No blur available (or less transparency asked for): more colour instead. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+	[data-qaimo-effect="frost"]::after {
+		background-color: color-mix(in srgb, var(--qaimo-frost-color, #000) calc(max(var(--qaimo-frost-strength, 55), 80) * 1%), transparent);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	[data-qaimo-effect="frost"]::after {
+		background-color: color-mix(in srgb, var(--qaimo-frost-color, #000) calc(max(var(--qaimo-frost-strength, 55), 80) * 1%), transparent);
+	}
+}
+
+/* Colour on scroll ---------------------------------------------------------- *
+ * motion.js reads each ticked section's own colours, makes the section clear
+ * and paints the page (html) instead; the registered colours fade between
+ * sections, or follow the scroll (qaimo-shift-scrub: no fade).
+ */
+
+@property --qaimo-page-bg {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
+@property --qaimo-page-bg2 {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: transparent;
+}
+
+@property --qaimo-page-text {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: black;
+}
+
+@property --qaimo-page-heading {
+	syntax: "<color>";
+	inherits: true;
+	initial-value: black;
+}
+
+html.qaimo-shift-active {
+	background-color: var(--qaimo-page-bg) !important;
+	transition:
+		--qaimo-page-bg 0.7s ease,
+		--qaimo-page-bg2 0.7s ease,
+		--qaimo-page-text 0.7s ease,
+		--qaimo-page-heading 0.7s ease;
+}
+
+html.qaimo-shift-active body {
+	background-color: transparent !important;
+}
+
+/* A ticked section shows its own background until a ticked colour fills
+ * the screen, then fades clear with the untouched ones. */
+html.qaimo-shift-active .qaimo-shift-on {
+	transition: background-color 0.7s ease;
+}
+
+html.qaimo-shift-flood .qaimo-shift-on {
+	background-color: transparent !important;
+	color: var(--qaimo-page-text) !important;
+}
+
+/* While a ticked section's colour is on, the whole screen takes it: the
+ * untouched sections fade clear (and back) together with the page colour. */
+html.qaimo-shift-active .qaimo-shift-side {
+	transition:
+		background-color 0.7s ease,
+		color 0.7s ease;
+}
+
+html.qaimo-shift-flood .qaimo-shift-side {
+	background-color: transparent !important;
+	color: var(--qaimo-page-text) !important;
+}
+
+html.qaimo-shift-headings .qaimo-shift-on :is(h1, h2, h3, h4, h5, h6) {
+	color: var(--qaimo-page-heading) !important;
+}
+
+html.qaimo-shift-active.qaimo-shift-scrub {
+	transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html.qaimo-shift-active,
+	html.qaimo-shift-active .qaimo-shift-on,
+	html.qaimo-shift-active .qaimo-shift-side {
+		transition: none !important;
+	}
+}
+
+/* Expand on scroll ---------------------------------------------------------- *
+ * motion.js moves the section's background colour to this layer behind its
+ * content and cuts the layer to a card that opens as the page scrolls.
+ */
+
+.qaimo-expand-layer {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	pointer-events: none;
+}
+
+/* Follows the pointer -------------------------------------------------------- *
+ * motion.js moves a background image to this layer behind the content; the
+ * frame cuts it to the element's box, so the content is never clipped.
+ */
+
+.qaimo-pointer-frame {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.qaimo-pointer-layer {
+	position: absolute;
+	inset: 0;
+	transform-origin: 50% 50%;
+	will-change: translate, scale;
+}
